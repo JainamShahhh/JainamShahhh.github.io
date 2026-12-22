@@ -2,18 +2,18 @@
    Every claim comes from the CV or the hackathon dossiers. */
 const gh="https://github.com/JainamShahhh/",hf="https://huggingface.co/Jainamshahhh";
 export const STORY=[
- {id:"work",at:[0,-20],ch:"Work",k:"Chapter one",n:"Work",w:"Every job I’ve had, in the order I had it. The story starts on the far side of that ocean.",
-  b:[{fly:"CHAPTER ONE: WORK",c:[0,20,0],r:[250,235],az:[8,-6],el:[30,24],h:[8.0,8.3]}]},
- {id:"india",at:"charusat",k:"B.Tech. in Computer Science, India",to:"India",n:"CHARUSAT",w:"Charotar University of Science and Technology, in Gujarat. This is where I learned to code.",
+ {id:"work",at:[-330,215],g:"School",k:"Chapter one",n:"School and work",w:"How I got here, in the order it happened. It starts on the far side of this ocean.",
+  b:[{fly:"CHAPTER ONE: SCHOOL AND WORK",c:[0,16,0],r:[215,250],az:[30,16],el:[20,17],h:[8.0,8.3]}]},
+ {id:"india",at:"charusat",ch:"School",k:"B.Tech. in Computer Science, India",to:"India",n:"CHARUSAT",w:"Charotar University of Science and Technology, in Gujarat. This is where I learned to code.",
   b:[{t:"4.0 out of 4.0",d:"I also published an IEEE paper and worked three jobs along the way. The cricket suffered.",l:[["Read the paper","https://ieeexplore.ieee.org/document/10426609"]],c:[2,11,-8],r:[84,66],az:[-24,10],el:[15,10],h:[8.7,9.0]}]},
- {id:"shops",at:"shops",k:"2021 to 2023, Software Engineer, Vadodara, India",n:"The first three jobs",w:"Absolute Web, then STERP, then Digikentro. Three small companies near the campus.",
+ {id:"shops",at:"shops",ch:"Work",k:"2021 to 2023, Software Engineer, Vadodara, India",n:"The first three jobs",w:"Absolute Web, then STERP, then Digikentro. Three small companies near the campus.",
   b:[{t:"Learning the trade",d:"I learned to ship software that real people use. They will always find the one button you didn’t test.",c:[0,6,0],r:[62,48],az:[-26,18],el:[17,12],h:[9.1,9.4]}]},
  {id:"plug",at:"plug",k:"2023 to 2024, Machine Learning Engineer, Mumbai, India",n:"PluginLive",w:"An early-stage startup with a mountain of résumés and documents to read.",
   b:[{t:"60,000 documents at once",d:"I built the system that takes them all in at the same time without knocking over the database. There are exactly 60,000 sheets in this air.",c:[0,30,-8],r:[122,104],az:[34,8],el:[13,8],h:[9.8,10.1],lab:[[0,76,-6,"60,000 documents"],[-6,24,-10,"My backend"]]},
      {t:"Résumé in, clean data out",d:"It finds each fact on the page and files it under the right name, so software can use it. Right 95% of the time. Scroll, and watch it hire a duck.",tr:2.35,c:[45,15.5,2],r:[41,35],az:[-16,-7],el:[5,3],h:[10.2,10.5]},
      {t:"Then 70% faster",d:"I rebuilt the engine behind it, and it got cheaper too. The white train really does run 70% faster than the steam one.",c:[-2,3.5,36],r:[33,29],az:[-12,12],el:[17,13],h:[10.6,10.8]},
      {t:"And I led the team",d:"12 to 15 engineers, from first sketch to release. I’m the one on the box.",c:[-35,3,3],r:[34,25],az:[-34,6],el:[14,9],h:[10.9,11.1]}]},
- {id:"uni",at:"uni",ch:"School",k:"2024 to 2026, Master’s in Computer Engineering, Edmonton",n:"University of Alberta",w:"I left India for a Master’s in one of the coldest cities in Canada. The GPUs help.",
+ {id:"uni",at:"uni",g:"School",k:"2024 to 2026, Master’s in Computer Engineering, Edmonton",n:"University of Alberta",w:"I left India for a Master’s in one of the coldest cities in Canada. The GPUs help.",
   b:[{jet:"plug",t:"3.8 out of 4.0",d:"One published IEEE paper came with me from India. A second is in review now.",snow:1,c:[2,13,-6],r:[74,60],az:[-22,14],el:[13,9],h:[11.9,12.3]},
      {t:"A drone that delivers food",d:"My Master’s project. Nobody told it how to fly. It practised in a simulator, earned points for good flights, and figured it out. That’s reinforcement learning.",snow:1,c:[0,21,10],r:[60,52],az:[44,74],el:[20,15],h:[12.4,12.8]}]},
  {id:"ceq",at:"ceq",g:"Work",k:"Summer 2025, Machine Learning Intern, California",n:"Cequence Security",w:"They protect APIs, the back doors that apps use to talk to each other. Think of a bouncer, but for software.",
