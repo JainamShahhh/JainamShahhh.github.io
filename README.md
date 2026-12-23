@@ -31,6 +31,7 @@ It's [three.js](https://threejs.org), custom shaders and no video. Almost everyt
 | `src/room.js`, `src/desk.js` | The desk and everything you can poke on it |
 | `src/swarm.js`, `src/resume.js`, `src/wardrobe.js` | Animated screens, drawn on canvas |
 | `src/chat.js` | The elf |
+| `src/lite.js` | Smaller pictures for phones and tablets, which have less memory |
 
 The counts are real. There are 60,000 sheets of paper over PluginLive, 26,032 stalks of wheat, and 277 lit lanterns for 277 wins out of 300.
 

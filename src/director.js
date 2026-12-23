@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {LITE,SHADOW,SAMPLES,shrink,free} from "./lite.js";
 import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
 import {ShaderPass} from "three/addons/postprocessing/ShaderPass.js";
 import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
@@ -12,12 +13,12 @@ const T={scr:.20,dieA:.425,dieB:.470,win:P-.018};
 export async function start(){
  const Q=new URLSearchParams(location.search),STILL=Q.has("p");let W=innerWidth,H=innerHeight;const small=Math.min(W,H)<600;let dpr=STILL?1:Math.min(devicePixelRatio,small?1.25:1.5);
  await Promise.all(['400 100px "Instrument Serif"'].map(f=>document.fonts.load(f)));
- const cv=document.createElement("canvas");document.body.prepend(cv);const R=new THREE.WebGLRenderer({canvas:cv,powerPreference:"high-performance"});R.setPixelRatio(dpr);R.setSize(W,H,false);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
+ const cv=document.createElement("canvas");document.body.prepend(cv);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();document.getElementById("toPlain").click()});const R=new THREE.WebGLRenderer({canvas:cv,powerPreference:"high-performance"});R.setPixelRatio(dpr);R.setSize(W,H,false);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
  const tick=()=>new Promise(r=>setTimeout(r,0));await tick();
  const die=dieMaps(R);const chip=await makeChip(R,async()=>{await tick()},die);await tick();
  const nm=(Q.get("for")||"").slice(0,33);const city=makeCity(R,die,nm?"HELLO\n"+nm:"JAINAM\nSHAH");await tick();const room=makeRoom(R);
- chip.key.shadow.mapSize.set(2048,2048);
- const mkRT=()=>new THREE.WebGLRenderTarget(W*dpr,H*dpr,{type:THREE.HalfFloatType,samples:4});const A={room:mkRT(),chip:mkRT(),city:mkRT()};
+ chip.key.shadow.mapSize.set(SHADOW,SHADOW);
+ const mkRT=()=>new THREE.WebGLRenderTarget(W*dpr,H*dpr,{type:THREE.HalfFloatType,samples:SAMPLES});const A={room:mkRT(),chip:mkRT(),city:mkRT()};
  const cams={room:new THREE.PerspectiveCamera(38,W/H,.004,30),chip:new THREE.PerspectiveCamera(24,W/H,.05,400),city:new THREE.PerspectiveCamera(50,W/H,.5,3600)};
  const comp=new EffectComposer(R,new THREE.WebGLRenderTarget(W*dpr,H*dpr,{type:THREE.HalfFloatType}));comp.setPixelRatio(dpr);comp.setSize(W,H);
  const VS="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}";

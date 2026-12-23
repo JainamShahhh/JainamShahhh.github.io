@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {LITE,SHADOW,SAMPLES,shrink,free} from "./lite.js";
 import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
 export async function makeChip(R,step,dieOverride){
 const MAXANI=R.capabilities.getMaxAnisotropy();
@@ -7,7 +8,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color().setRGB(1.0,.99,
 let _s=20261221;function rnd(){_s=(_s+0x6D2B79F5)|0;let t=Math.imul(_s^(_s>>>15),1|_s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}
 const rr=(a,b)=>a+(b-a)*rnd();const gray=v=>`rgb(${v|0},${v|0},${v|0})`;
 function cnv(w,h=w){const c=document.createElement("canvas");c.width=w;c.height=h;return [c,c.getContext("2d")]}
-function tex(c,srgb=true,rep){const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAXANI;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+function tex(c,srgb=true,rep){const t=free(new THREE.CanvasTexture(shrink(c)));if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=LITE?4:MAXANI;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
 const MONO='"SF Mono",Menlo,monospace',SANS='"Helvetica Neue",Helvetica,Arial,sans-serif';
 function brushed(x,w,h,base,amp,grain=.5){for(let i=0;i<h;i++){const v=(rnd()-.5)*amp;x.fillStyle=`rgb(${base[0]+v|0},${base[1]+v|0},${base[2]+v|0})`;x.fillRect(0,i,w,1)}
  if(grain){const id=x.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*amp*grain;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(id,0,0)}}
